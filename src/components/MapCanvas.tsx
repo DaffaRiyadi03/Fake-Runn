@@ -143,11 +143,11 @@ export default function MapCanvas({ isDrawing, showWaypoints, onRouteChange }: a
       </MapContainer>
 
       {/* Top Controls Overlay */}
-      <div className="absolute top-0 left-0 right-0 z-[1000] p-3">
-        <LocationSearch onLocationSelect={handleLocationSelect} />
+      <div className="absolute top-0 left-0 right-0 z-[1000] p-3 pointer-events-none">
+        <div className="pointer-events-auto"><LocationSearch onLocationSelect={handleLocationSelect} /></div>
         <div className="mt-3 flex justify-between items-start">
           {/* Left Side: Zoom Controls */}
-          <div className="bg-brand-light/90 dark:bg-brand-dark/90 p-1.5 rounded-lg shadow-lg flex flex-col">
+          <div className="bg-brand-light/90 dark:bg-brand-dark/90 p-1.5 rounded-lg shadow-lg flex flex-col pointer-events-auto">
             <button onClick={() => mapRef.current?.zoomIn()} className="p-2 group" title="Zoom in">
               <Plus className="w-5 h-5 text-brand-dark dark:text-brand-light group-hover:text-brand-secondary" />
             </button>
@@ -158,7 +158,7 @@ export default function MapCanvas({ isDrawing, showWaypoints, onRouteChange }: a
           </div>
 
           {/* Right Side: Action Buttons */}
-          <div className="bg-brand-light/90 dark:bg-brand-dark/90 p-2 rounded-lg shadow-lg flex flex-col gap-2">
+          <div className="bg-brand-light/90 dark:bg-brand-dark/90 p-2 rounded-lg shadow-lg flex flex-col gap-2 pointer-events-auto">
             {originalPoints.length > 1 && (
               isSnappedToRoads ? (
                 <button onClick={revertToOriginal} className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-500 text-white rounded-md text-sm hover:bg-blue-600 font-semibold transition-colors">
